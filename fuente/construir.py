@@ -662,6 +662,11 @@ paginas.append({
 <div class="tarjeta"><span class="etiqueta gris">2010</span><h3>Ampliación</h3><p>El método se amplía sobre la base de la versión original.</p></div>
 <div class="tarjeta"><span class="etiqueta gris">2017</span><h3>Versión 3.0</h3><p>Con Francisco Medina y Luis Figueroa. 21 indicadores calibrados con 4.105 edificios y rangos recalibrados. Es la referencia vigente y la que usa antesismo.</p></div>
 </div>
+<div class="tarjeta sombra" style="margin-top:16px">
+<span class="etiqueta">2026</span>
+<h3>Adaptación antesismo 2026</h3>
+<p>Rodney Bellido de Luna programó en el motor las tablas de la NCh433:2026, exigible desde febrero de 2027. No es una versión nueva del método: los rangos siguen siendo los de la versión 3.0 de IEC Ingeniería. Está en revisión antes de usarse en informes.</p>
+</div>
 </div>
 </section>
 
@@ -701,7 +706,7 @@ paginas.append({
 <div class="contenedor">
 <h2>Crédito completo</h2>
 <p style="max-width:860px">La metodología es el Perfil Bío-Sísmico de Edificios, creado por Tomás Guendelman (IEC Ingeniería S.A.) con Mario Guendelman y Jorge Lindenberg en 1997, ampliado en 2010 y actualizado en 2017 con Francisco Medina y Luis Figueroa. El programa original en Fortran lo facilitó Vladimir Mardones, quien trabajó con Tomás Guendelman.</p>
-<p style="max-width:860px">Rodney Bellido de Luna no es autor del método. Su labor es llevar una metodología pública a una capa de uso, con un motor que facilita aplicarla desde planos públicos de las municipalidades o desde modelos BIM privados, y un modelador de código abierto.</p>
+<p style="max-width:860px">Rodney Bellido de Luna no es autor del método. Su labor es llevar una metodología pública a una capa de uso, con un motor que facilita aplicarla desde planos públicos de las municipalidades o desde modelos BIM privados, y un modelador de código abierto. La adaptación antesismo 2026, que programa en ese motor las tablas de la NCh433:2026, es suya y no forma parte del método de IEC Ingeniería.</p>
 <p class="mb-0"><a href="{IEC}" rel="noopener">IEC Ingeniería, iec.cl</a></p>
 </div>
 </section>
