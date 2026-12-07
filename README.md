@@ -14,6 +14,7 @@ Sitio estático publicado con Azure Static Web Apps. Cada push a `main` desplieg
 | `/caso/` | Caso demostrativo, edificio de 1963 anonimizado |
 | `/perfil-bio-sismico/` | Método y crédito |
 | `/parametros-sismicos/` | Cómo funciona |
+| `/edificios-anteriores-a-la-nch433/` | Artículo: edificios anteriores a 1972 y degradación del desempeño esperado. No va en el menú, se enlaza desde el pie, el inicio, el caso y cómo funciona |
 | `/precios/` | Precios y pre-venta |
 | `/validadores/` | Validadores e inversionistas |
 | `/quien-esta-detras/` | Biografía y responsabilidad del Ing. Rodney Bellido de Luna |

@@ -78,6 +78,10 @@ NAV = [
     ("/quien-esta-detras/", "Quién firma"),
 ]
 
+# Artículo que no va en el menú principal: se enlaza desde el pie, el inicio y el caso
+RUTA_ANTERIORES = "/edificios-anteriores-a-la-nch433/"
+
+
 def cotizar(asunto: str) -> str:
     return f'mailto:{CORREO}?subject=' + asunto.replace(" ", "%20")
 
@@ -150,7 +154,8 @@ def encabezado(ruta: str) -> str:
 
 def pie(datos: bool) -> str:
     enlaces = "\n".join(f'<a href="{r}">{t}</a>' for r, t in [("/", "Inicio")] + NAV
-                        + [("/legal/#terminos", "Términos de uso"), ("/legal/#privacidad", "Política de privacidad")])
+                        + [(RUTA_ANTERIORES, "Edificios anteriores a la NCh433"),
+                           ("/legal/#terminos", "Términos de uso"), ("/legal/#privacidad", "Política de privacidad")])
     scripts = f'<script src="/assets/js/datos-caso.js?v={VERSION}"></script>\n<script src="/assets/js/perfil.js?v={VERSION}"></script>\n' if datos else ""
     return f"""</main>
 <section class="credito" aria-labelledby="credito-t">
@@ -203,10 +208,14 @@ def ld_servicio(nombre: str, desc: str, ruta: str) -> dict:
     }
 
 
-def ld_articulo(titulo: str, desc: str, ruta: str) -> dict:
+FECHA_BASE = "2026-10-24"      # fecha de las páginas que no han cambiado desde la primera versión
+FECHA_NCH2026 = "2026-12-07"   # páginas tocadas al programar la NCh433:2026 y al sumar el artículo de edificios anteriores a 1972
+
+
+def ld_articulo(titulo: str, desc: str, ruta: str, fecha: str = FECHA_BASE) -> dict:
     return {
         "@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": desc,
-        "inLanguage": "es-CL", "url": DOMINIO + ruta, "dateModified": "2026-10-24",
+        "inLanguage": "es-CL", "url": DOMINIO + ruta, "dateModified": fecha,
         "author": {"@type": "Person", "name": "Rodney Bellido de Luna"},
         "publisher": {"@type": "Organization", "name": "antesismo"},
     }
@@ -239,6 +248,7 @@ paginas.append({
     "ruta": "/",
     "titulo": "antesismo, due diligence sísmico en días, desde los planos municipales",
     "descripcion": "Con los planos de recepción municipal obtienes los 21 indicadores del perfil bío-sísmico, el daño esperado para el próximo terremoto y un informe firmado por un ingeniero civil. Sin modelo de cálculo.",
+    "fecha": FECHA_NCH2026,
     "ld": ld_servicio("Due diligence sísmico de edificios", "Perfil bío-sísmico, daño esperado e informe firmado desde los planos municipales.", "/"),
     "datos": True,
     "cuerpo": f"""
@@ -299,6 +309,7 @@ paginas.append({
 <h2>Antes de firmar, sabe cómo se comportará el edificio en el próximo sismo</h2>
 <p class="intro">En el edificio de 1963 del caso demostrativo, el daño estructural esperado es bajo incluso para un sismo severo. El riesgo económico está en los elementos secundarios y los contenidos, que sufren las aceleraciones altas de un edificio rígido.</p>
 <p>Ese es el tipo de lectura que necesita quien compra, tasa o asegura: no solo si la estructura es sana, también dónde está la pérdida.</p>
+<p>¿Tu edificio es anterior a 1972? <a href="{RUTA_ANTERIORES}">Lee cómo se evalúa un edificio anterior a la NCh433</a>.</p>
 <a class="boton-sec" href="/caso/">Ver el caso completo</a>
 </div>
 <div data-figura="dano">{TABLA_DANO}</div>
@@ -517,7 +528,8 @@ paginas.append({
     "ruta": "/caso/",
     "titulo": "Caso demostrativo: parámetros sísmicos de un edificio de 1963 desde los planos municipales | antesismo",
     "descripcion": "Edificio de 1963, 5 pisos, muros de hormigón armado, Providencia: 21 indicadores del perfil bío-sísmico, modos y daño esperado, calculados desde cuatro planos escaneados del expediente municipal.",
-    "ld": ld_articulo("Caso demostrativo: edificio de 1963 desde los planos municipales", "Perfil bío-sísmico de 21 indicadores y daño esperado de un edificio de muros de hormigón armado.", "/caso/"),
+    "fecha": FECHA_NCH2026,
+    "ld": ld_articulo("Caso demostrativo: edificio de 1963 desde los planos municipales", "Perfil bío-sísmico de 21 indicadores y daño esperado de un edificio de muros de hormigón armado.", "/caso/", FECHA_NCH2026),
     "datos": True,
     "cuerpo": f"""
 <section class="heroe">
@@ -591,7 +603,8 @@ paginas.append({
 <h2 class="mt-0">Lectura del resultado</h2>
 <p>Es el edificio chileno de muros típico de los años sesenta: rígido, con densidades de muros altas, deriva baja y daño estructural esperado pequeño incluso para un sismo severo.</p>
 <p>Su debilidad es la torsión en la dirección corta, por la fachada abierta frente a un muro posterior corrido. Fuera de rango: {FUERA_TXT}. Esa lectura se mantiene al variar los largos de muro en más o menos 15 %: es una propiedad de la planta, no del error de lectura.</p>
-<p class="mb-0">El riesgo económico relevante no está en la estructura sino en los elementos secundarios y los contenidos.</p>
+<p>El riesgo económico relevante no está en la estructura sino en los elementos secundarios y los contenidos.</p>
+<p class="mb-0">El edificio es anterior a la primera NCh433. <a href="{RUTA_ANTERIORES}">Lee qué dice el perfil sobre el desempeño esperado de un edificio de esa época</a>.</p>
 </div>
 <div>
 <h2>Supuestos del caso</h2>
@@ -620,7 +633,8 @@ paginas.append({
     "ruta": "/perfil-bio-sismico/",
     "titulo": "Perfil bío-sísmico de edificios: qué es, sus 21 indicadores y su crédito | antesismo",
     "descripcion": "El perfil bío-sísmico de edificios compara la estructuración de un edificio con la de edificios chilenos que funcionaron bien en terremotos reales. Qué es, sus versiones, sus 21 indicadores y el crédito a sus autores.",
-    "ld": ld_articulo("Perfil bío-sísmico de edificios: qué es, sus 21 indicadores y su crédito", "Explicación del método de Tomás Guendelman y IEC Ingeniería, sus versiones y sus indicadores.", "/perfil-bio-sismico/"),
+    "fecha": FECHA_NCH2026,
+    "ld": ld_articulo("Perfil bío-sísmico de edificios: qué es, sus 21 indicadores y su crédito", "Explicación del método de Tomás Guendelman y IEC Ingeniería, sus versiones y sus indicadores.", "/perfil-bio-sismico/", FECHA_NCH2026),
     "datos": False,
     "cuerpo": f"""
 <section class="heroe">
@@ -635,7 +649,7 @@ paginas.append({
 <div class="panel-blanco">
 <h3 class="mt-0">La promesa, en una frase</h3>
 <p class="mb-0">Con los planos de recepción municipal le decimos si la estructura de su edificio está armada con lo que ha funcionado bien en terremotos reales, qué controles globales de la NCh433:2026 cumple y cuánto daño esperar en el próximo terremoto. Sin modelo de cálculo.</p>
-<p class="pequeño" style="margin:12px 0 0">Las tablas de la NCh433:2026 se incorporan al motor antes de que sea exigible, en febrero de 2027. El caso demostrativo usa la NCh433 Of96 mod. 2009 más DS61.</p>
+<p class="pequeño" style="margin:12px 0 0">Las tablas de la NCh433:2026, exigible desde febrero de 2027, ya están programadas en el motor y en revisión antes de usarse en informes. El caso demostrativo usa la NCh433 Of96 mod. 2009 más DS61.</p>
 </div>
 </div>
 </section>
@@ -699,7 +713,8 @@ paginas.append({
     "ruta": "/parametros-sismicos/",
     "titulo": "Parámetros sísmicos de un edificio, desde los planos municipales | antesismo",
     "descripcion": "Cómo se obtienen los parámetros sísmicos de un edificio sin su modelo de cálculo: del expediente municipal al inventario de muros, el modelo de piso rígido, los 21 indicadores del perfil bío-sísmico y el informe firmado.",
-    "ld": ld_articulo("Parámetros sísmicos de un edificio, desde los planos municipales", "La cadena del expediente municipal al perfil bío-sísmico y el daño esperado.", "/parametros-sismicos/"),
+    "fecha": FECHA_NCH2026,
+    "ld": ld_articulo("Parámetros sísmicos de un edificio, desde los planos municipales", "La cadena del expediente municipal al perfil bío-sísmico y el daño esperado.", "/parametros-sismicos/", FECHA_NCH2026),
     "datos": False,
     "cuerpo": f"""
 <section class="heroe">
@@ -751,13 +766,143 @@ paginas.append({
 <div class="contenedor dos-col">
 <div>
 <h2>Controles globales y detallamiento</h2>
-<p>Un edificio existente se diseñó con la norma de su época. El informe separa los controles globales que se pueden verificar desde los planos, como deriva, corte basal y densidad de muros, del detallamiento que la norma exige hoy a la obra nueva. La norma no es retroactiva, y el informe no dice que un edificio cumple o no cumple la NCh433:2026.</p>
+<p>Un edificio existente se diseñó con la norma de su época, y si es anterior a 1972, antes de la primera NCh433. <a href="{RUTA_ANTERIORES}">Lee cómo se evalúa un edificio anterior a la NCh433</a>. El informe separa los controles globales que se pueden verificar desde los planos, como deriva, corte basal y densidad de muros, del detallamiento que la norma exige hoy a la obra nueva. La norma no es retroactiva, y el informe no dice que un edificio cumple o no cumple la NCh433:2026.</p>
 </div>
 <div>
 <h2>Normativa</h2>
-<p>El motor trabaja hoy con la NCh433 Of96 mod. 2009 más DS61. La NCh433:2026, aprobada en 2026 y exigible desde febrero de 2027, se incorpora antes de esa fecha. Perú, Colombia y otros países se abren con un socio local de calibración y firma.</p>
+<p>Los informes se calculan hoy con la NCh433 Of96 mod. 2009 más DS61. La NCh433:2026, aprobada en 2026 y exigible desde febrero de 2027, ya está programada en el motor como un juego normativo aparte, y está en revisión antes de usarse en informes. Perú, Colombia y otros países se abren con un socio local de calibración y firma.</p>
 </div>
 </div>
+</section>
+""",
+})
+
+# ---------------------------------------------------------------- Edificios anteriores a la NCh433
+# El artículo afirma que el caso de 1963 queda en banda normal con el período agrietado.
+# Si los datos del caso cambian y eso deja de ser cierto, la compilación se detiene.
+i3 = ind(3)
+assert all(it[c] == "normal" for it in (i3, i7) for c in ("cx", "cy")), \
+    "el artículo de edificios anteriores a la NCh433 dice que los indicadores 3 y 7 del caso son normales"
+TIT_ANT = "Edificios anteriores a la NCh433: cómo saber si su desempeño esperado se degradó"
+DESC_ANT = ("Un edificio anterior a 1972 se proyectó antes de la primera NCh433 y nadie tiene su modelo de cálculo. "
+            "Desde los planos municipales, el perfil bío-sísmico dice si su estructuración sigue en rango, qué tan lejos "
+            "queda de los controles de hoy y cuánto margen conserva con la rigidez agrietada.")
+paginas.append({
+    "ruta": RUTA_ANTERIORES,
+    "fecha": FECHA_NCH2026,
+    "titulo": TIT_ANT + " | antesismo",
+    "descripcion": DESC_ANT,
+    "ld": ld_articulo(TIT_ANT, DESC_ANT, RUTA_ANTERIORES, FECHA_NCH2026),
+    "datos": True,
+    "cuerpo": f"""
+<section class="heroe">
+<div class="contenedor rejilla">
+<div>
+<span class="etiqueta">Edificios existentes anteriores a 1972</span>
+<h1>Edificios anteriores a la NCh433: cómo saber si su desempeño esperado se degradó</h1>
+<p class="intro">Un edificio anterior a 1972 se proyectó antes de la primera NCh433 y nadie tiene su modelo de cálculo. Con los planos del expediente municipal, antesismo lo reconstruye y en días te dice tres cosas: si su estructuración está dentro de lo que ha funcionado bien en terremotos reales, qué tan lejos queda de los controles globales que se piden hoy y cuánto margen conserva cuando su rigidez baja por agrietamiento.</p>
+<p>No certifica. La norma no es retroactiva y el informe no dice que el edificio cumple o no cumple: dice dónde está y dónde perdió margen.</p>
+<div class="botones"><a class="boton" href="/due-diligence/#solicitar">Solicitar informe</a><a class="boton-sec" href="/caso/">Ver el caso de 1963</a></div>
+</div>
+<div>
+<div data-figura="semaforo"><p class="pequeño">El semáforo de 21 indicadores necesita JavaScript. <a href="/caso/">Ver el caso demostrativo</a>.</p></div>
+<p class="pequeño" style="margin-top:10px">Edificio de 1963, 5 pisos, calculado desde los planos municipales. Es anterior a la primera NCh433.</p>
+</div>
+</div>
+</section>
+
+<section class="seccion">
+<div class="contenedor dos-col">
+<div>
+<h2>Anterior a la NCh433 no quiere decir sin norma</h2>
+<p>La NCh433 se oficializó en 1972. Antes, las exigencias sísmicas para los edificios estaban en la Ordenanza General de la época. Después vinieron las versiones de 1993 y 1996, la modificación de 2009, el DS61 tras el terremoto de 2010 y la NCh433:2026.</p>
+<p>Un edificio de esos años no cambió. Cambió la vara con que se mide: la demanda sísmica, los controles de deformación y el detallamiento que hoy se exige a la obra nueva.</p>
+</div>
+<div class="panel-blanco">
+<h3 class="mt-0">La pregunta útil</h3>
+<p>No es si el edificio cumple la norma de hoy, que no le es exigible. Es si el desempeño que se espera de él sigue siendo aceptable, y en qué se aparta de los edificios que respondieron bien.</p>
+<p class="mb-0">Eso es lo que necesita saber quien lo compra, lo tasa, lo asegura o lo administra, y se puede responder sin abrir un muro ni pedirle nada al dueño.</p>
+</div>
+</div>
+</section>
+
+<section class="seccion suave">
+<div class="contenedor dos-col">
+<div>
+<h2>Qué quiere decir que el desempeño esperado se degradó</h2>
+<p>Desde los planos se pueden leer tres cosas. Cada una responde una parte de la pregunta.</p>
+<div class="capa publica"><span class="num">1</span><div><h3>Distancia a lo que funcionó bien</h3><p>Los 21 indicadores del perfil bío-sísmico comparan la rigidez, el acoplamiento torsional, la redundancia y la densidad de muros del edificio con las bandas calibradas con 4.105 edificios chilenos. Una lectura fuera de rango dice en qué se aparta.</p></div></div>
+<div class="capa"><span class="num">2</span><div><h3>Distancia a los controles de hoy</h3><p>Corte basal, deriva y densidad de muros, calculados con la demanda sísmica de la norma vigente. Van separados del detallamiento de obra nueva, que no es retroactivo.</p></div></div>
+<div class="capa propia"><span class="num">3</span><div><h3>Margen con la rigidez degradada</h3><p>El perfil repite la lectura de rigidez con el período agrietado, que toma como 1,5 veces el período del edificio. Son los indicadores 3 y 7. Si el edificio sigue en la banda normal con ese período, conserva margen.</p></div></div>
+</div>
+<div>
+<h2>Lo que los planos no muestran</h2>
+<p>El período agrietado del perfil es un supuesto igual para todos los edificios. Sirve para comparar, no mide el agrietamiento real de tu edificio. Tampoco se ven desde el expediente:</p>
+<ul class="lista-no">
+<li>El estado de los materiales: corrosión de armaduras, fisuras, hormigón deteriorado.</li>
+<li>El daño que dejaron terremotos anteriores.</li>
+<li>Ampliaciones, muros eliminados o cambios de uso que no están en el expediente.</li>
+<li>El detallamiento de las armaduras, cuando el plano no lo trae.</li>
+</ul>
+<p style="margin-top:14px">Eso se resuelve con inspección y ensayos en el edificio. El perfil indica dónde conviene mirar primero.</p>
+</div>
+</div>
+</section>
+
+<section class="seccion">
+<div class="contenedor">
+<div class="seccion-cabeza"><h2>Ventajas para un edificio anterior a 1972</h2><p>Lo que cambia frente a encargar una revisión estructural completa o quedarse solo con la fecha de construcción.</p></div>
+<div class="rejilla-3">
+<div class="tarjeta">{I.ICONO_PLANOS}<h3>Sin modelo de cálculo</h3><p>De un edificio de esa época nadie tiene el modelo. El expediente municipal sí existe y es público, y con sus planos se arma el inventario de muros y el modelo de piso rígido.</p></div>
+<div class="tarjeta">{I.ICONO_TERREMOTO}<h3>Comparado con edificios reales</h3><p>La referencia no es una fórmula de otra época. Son los rangos de edificios chilenos, calibrados con el desempeño observado en los terremotos de 1985 y 2010.</p></div>
+<div class="tarjeta">{I.ICONO_DANO}<h3>Estructura y pérdida, por separado</h3><p>El daño esperado se entrega para la estructura, los elementos secundarios y los contenidos. Un edificio puede tener la estructura sana y la pérdida en otra parte.</p></div>
+<div class="tarjeta">{I.ICONO_TRANSPARENTE}<h3>Dice dónde mirar</h3><p>Cada lectura fuera de rango apunta a una propiedad concreta de la planta o de la altura. Con eso la inspección en terreno parte por lo que importa.</p></div>
+<div class="tarjeta">{I.ICONO_FIRMA}<h3>Trazable y firmado</h3><p>Ves el inventario de muros antes del cálculo, la incertidumbre de la lectura queda declarada y un ingeniero civil revisa y firma el informe.</p></div>
+<div class="tarjeta">{I.ICONO_CONECTA}<h3>En días</h3><p>Del expediente al informe en cuatro a siete días, sin modelo de cálculo y sin pedirle nada al propietario.</p></div>
+</div>
+</div>
+</section>
+
+<section class="seccion suave">
+<div class="contenedor dos-col">
+<div>
+<span class="etiqueta gris">Caso demostrativo</span>
+<h2>Un edificio de 1963, nueve años anterior a la primera NCh433</h2>
+<p>Cinco pisos de muros de hormigón armado, calculado desde cuatro planos del expediente municipal. De {LECTURAS} lecturas del perfil, {N_NORMAL} quedan en rango normal, {N_ACEPT} en aceptable y {N_FUERA_LECT} fuera de rango.</p>
+<ul class="lista-check">
+<li>Con el período agrietado, la relación entre altura y período da {num(i3['X'])} y {num(i3['Y'])} m/s en X e Y, en la banda normal.</li>
+<li>El desplazamiento agrietado de techo es de {num(i7['X'])} y {num(i7['Y'])} por mil de la altura, con la banda normal hasta 10 por mil.</li>
+<li>Con la rigidez degradada el edificio sigue en la banda normal: en rigidez conserva margen.</li>
+</ul>
+<p>Lo que sí aparece es una debilidad de origen. Fuera de rango: {FUERA_TXT}. Es la torsión en la dirección corta, una propiedad de la planta y no un deterioro.</p>
+<a class="boton-sec" href="/caso/">Ver el caso completo</a>
+</div>
+<div>
+<h3 class="mt-0">Daño esperado del caso</h3>
+{TABLA_DANO}
+<p class="pequeño" style="margin-top:10px">Fracción del valor de cada componente. Referencia HAZUS sin calibrar con siniestros chilenos, calibración en curso. El daño estructural esperado es bajo incluso para un sismo severo; la pérdida está en los elementos secundarios y los contenidos.</p>
+</div>
+</div>
+</section>
+
+<section class="seccion">
+<div class="contenedor dos-col">
+<div>
+<h2>Y con la NCh433:2026</h2>
+<p>El informe se calcula hoy con la NCh433 Of96 mod. 2009 más DS61. Las tablas de la NCh433:2026, exigible desde febrero de 2027, ya están programadas en el motor y en revisión antes de usarse en informes.</p>
+<p class="mb-0">Para un edificio existente el criterio no cambia: la norma nueva tampoco es retroactiva. Sirve como la vara más reciente para leer los controles globales, no como una exigencia que el edificio deba cumplir.</p>
+</div>
+<div>
+<h2>Preguntas que nos hacen</h2>
+<div class="preguntas">
+<details open><summary>¿Un edificio anterior a 1972 es más riesgoso?</summary><div><p>La fecha no lo decide. Lo decide la estructuración: cuántos muros tiene, cómo están repartidos y cuánto se tuerce la planta. El perfil mide eso, edificio por edificio.</p></div></details>
+<details><summary>¿El informe dice si cumple la norma actual?</summary><div><p>No. Entrega los controles globales calculados con la norma vigente y los separa del detallamiento de obra nueva. No es revisión estructural ni certificación de cumplimiento.</p></div></details>
+<details><summary>¿Detecta el daño de terremotos anteriores?</summary><div><p>No. El perfil se calcula con el edificio tal como está en los planos. El daño acumulado y el estado de los materiales se constatan en terreno.</p></div></details>
+<details><summary>¿Y si el edificio fue modificado?</summary><div><p>El cálculo usa lo que muestra el expediente municipal. Si hay ampliaciones o muros eliminados que no están ahí, cuéntanos el caso antes de reservar.</p></div></details>
+</div>
+</div>
+</div>
+<div class="contenedor">{LEYENDA}</div>
 </section>
 """,
 })
@@ -841,7 +986,8 @@ paginas.append({
     "ruta": "/validadores/",
     "titulo": "Validadores e inversionistas: estado real del proyecto | antesismo",
     "descripcion": "Lo que existe, lo que está validado y lo que falta en antesismo, sin adornos. Casos para reproducir y contacto para validadores e inversionistas.",
-    "ld": ld_articulo("Validadores e inversionistas: estado real del proyecto", "Estado del motor, el solver, el perfil 3.0 y lo que falta.", "/validadores/"),
+    "fecha": FECHA_NCH2026,
+    "ld": ld_articulo("Validadores e inversionistas: estado real del proyecto", "Estado del motor, el solver, el perfil 3.0 y lo que falta.", "/validadores/", FECHA_NCH2026),
     "datos": False,
     "cuerpo": f"""
 <section class="heroe">
@@ -862,7 +1008,7 @@ paginas.append({
 <li>Caso desde planos municipales de punta a punta, con daño esperado.</li></ul></div>
 <div class="col"><h3><span class="estado amarillo">Amarillo</span> Existe y falta validar</h3><ul>
 <li>Lector de tablas de modelos comerciales con una exportación real.</li>
-<li>Tablas de la NCh433:2026, exigible desde febrero de 2027.</li>
+<li>Tablas de la NCh433:2026, exigible desde febrero de 2027: programadas en el motor, falta su revisión y el período agrietado que la norma define según NCh430.</li>
 <li>Solver frente a modelos de cáscaras.</li>
 <li>Seguro de responsabilidad profesional para la firma.</li></ul></div>
 <div class="col"><h3><span class="estado rojo">Rojo</span> No existe todavía</h3><ul>
@@ -957,7 +1103,7 @@ def datos_js() -> None:
 
 
 def complementos() -> None:
-    urls = "\n".join(f"  <url><loc>{DOMINIO}{p['ruta']}</loc><lastmod>2026-10-24</lastmod></url>" for p in paginas)
+    urls = "\n".join(f"  <url><loc>{DOMINIO}{p['ruta']}</loc><lastmod>{p.get('fecha', FECHA_BASE)}</lastmod></url>" for p in paginas)
     (RAIZ / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
     if OCULTO:
         robots = ("# Sitio en revisión: cerrado a buscadores y a rastreadores de IA.\n"
