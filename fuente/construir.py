@@ -8,7 +8,7 @@ páginas index.html, assets/js/datos-caso.js, sitemap.xml, robots.txt y
 staticwebapp.config.json. Las páginas comparten encabezado, pie y crédito.
 
 REVISION = True marca el sitio como versión de revisión con un aviso visible; OCULTO = True pone noindex
-y robots.txt cerrado. Ponlo en False al publicar en antesismo.bdl.cl.
+y robots.txt cerrado. Ambos están en False desde el 26-12-2026, cuando Rodney pidió abrir el sitio.
 VERSION se agrega a los enlaces de css y js; súbela en cada cambio de estilos.
 """
 
@@ -20,11 +20,11 @@ from pathlib import Path
 import ilustraciones as I
 import legal as L
 
-REVISION = True
-OCULTO = True   # noindex para buscadores y bloqueo de rastreadores de IA, hasta que Rodney avise
+REVISION = False
+OCULTO = False   # True vuelve a poner noindex y a bloquear buscadores y rastreadores de IA
 CORREO = "rbellido@bdl.cl"
 ROBOTS_META = "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
-# Rastreadores de buscadores e IA bloqueados de forma explícita en robots.txt
+# Rastreadores de buscadores e IA que robots.txt bloquea cuando OCULTO = True
 BOTS_IA = [
     "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
     "Google-Extended", "GoogleOther", "Applebot-Extended", "PerplexityBot", "Perplexity-User", "CCBot",

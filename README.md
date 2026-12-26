@@ -2,7 +2,7 @@
 
 Sitio v0 de antesismo, due diligence sísmico en días, desde los planos municipales. Basado en el Perfil Bío-Sísmico 3.0 de IEC Ingeniería, con crédito abierto a sus autores.
 
-Sitio estático publicado con Azure Static Web Apps. Cada push a `main` despliega en el entorno de prueba.
+Sitio estático publicado con Azure Static Web Apps. Cada push a `main` despliega en https://antesismo.bdl.cl.
 
 ## Estructura
 
@@ -28,12 +28,14 @@ python fuente/construir.py
 
 El generador lee `fuente/datos/` (perfil de 21 indicadores y geometría del caso, sin datos que identifiquen el edificio) y escribe las páginas, `assets/js/datos-caso.js`, `sitemap.xml`, `robots.txt` y `staticwebapp.config.json`. Las figuras del caso (plantas, modelo 3D, modos, bandas y daño) se dibujan en el navegador con `assets/js/perfil.js`. Las ilustraciones están en `fuente/ilustraciones.py`.
 
-## Versión de revisión
+## Visibilidad
+
+Sitio público y abierto a buscadores y a rastreadores de IA desde el 26 de diciembre de 2026, por indicación de Rodney.
 
 En `fuente/construir.py`:
 
-- `REVISION = True` muestra el aviso de versión de revisión.
-- `OCULTO = True` agrega `noindex, noai` en cada página y en la cabecera `X-Robots-Tag`, y cierra `robots.txt` a todos los rastreadores, con los de IA nombrados uno por uno. Se cambia a `False` solo cuando Rodney lo indique.
+- `REVISION`, hoy en `False`: con `True` muestra el aviso de versión de revisión.
+- `OCULTO`, hoy en `False`: con `True` agrega `noindex, noai` en cada página y en la cabecera `X-Robots-Tag`, y cierra `robots.txt` a todos los rastreadores, con los de IA nombrados uno por uno.
 - `CORREO` es el correo de contacto del pie, de la página de quién está detrás y de los formularios.
 
 Los formularios no envían datos a ningún servidor: abren el programa de correo del visitante con el mensaje listo. Los textos legales y la biografía están en `fuente/legal.py`.
