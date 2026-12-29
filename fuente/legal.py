@@ -5,8 +5,8 @@ que entra en vigencia el 1 de diciembre de 2026 (el Boletín 18.623-07 propone
 postergarla un año y no está aprobado al 24 de octubre de 2026).
 """
 
-FECHA = "24 de octubre de 2026"
-VERSION_LEGAL = "0.9, borrador para revisión legal"
+FECHA = "28 de diciembre de 2026"
+VERSION_LEGAL = "0.9.1, borrador para revisión legal"
 
 
 def quien(correo: str, ilustracion: str) -> str:
@@ -125,7 +125,7 @@ def legal(correo: str) -> str:
 <p>El Perfil Bío-Sísmico de Edificios es obra de Tomás Guendelman e IEC Ingeniería; antesismo lo usa con crédito abierto y no reclama derechos sobre el método. Los textos, ilustraciones, software, figuras y diseño de este sitio y de los informes son del prestador, salvo las marcas y obras de terceros que se citan. El cliente recibe una licencia para usar su informe en la operación para la que lo contrató y compartirlo con sus asesores, financistas, aseguradores y contrapartes de esa operación, sin alterarlo y manteniendo el crédito y la leyenda.</p>
 
 <h3>8. Uso del sitio</h3>
-<p>Puedes leer y compartir los contenidos del sitio citando la fuente. No se autoriza la extracción automatizada de contenidos ni su uso para entrenar o alimentar modelos de inteligencia artificial sin autorización escrita. Los enlaces a sitios de terceros, como iec.cl o LinkedIn, se ofrecen por conveniencia y no los controlamos.</p>
+<p>Puedes leer y compartir los contenidos del sitio citando la fuente. Los buscadores y asistentes de inteligencia artificial pueden rastrear, indexar, resumir y citar los contenidos de este sitio, con mención de la fuente. Cualquier otro uso requiere autorización escrita. Los enlaces a sitios de terceros, como iec.cl o LinkedIn, se ofrecen por conveniencia y no los controlamos.</p>
 
 <h3>9. Cambios, ley aplicable y controversias</h3>
 <p>Podemos actualizar estos términos; la versión y la fecha vigentes se indican al inicio de esta página, y los encargos ya aceptados se rigen por la versión vigente al aceptarlos. Estos términos se rigen por la ley chilena. Las controversias se someten a los tribunales ordinarios de justicia de Santiago, sin perjuicio de los derechos del consumidor a recurrir al tribunal de su domicilio.</p>

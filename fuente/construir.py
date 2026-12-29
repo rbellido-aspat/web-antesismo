@@ -209,6 +209,7 @@ def ld_servicio(nombre: str, desc: str, ruta: str) -> dict:
 
 
 FECHA_BASE = "2026-10-24"      # fecha de las páginas que no han cambiado desde la primera versión
+FECHA_LEGAL = "2026-12-28"     # último cambio de los textos legales; debe coincidir con FECHA en legal.py
 FECHA_NCH2026 = "2026-12-07"   # páginas tocadas al programar la NCh433:2026 y al sumar el artículo de edificios anteriores a 1972
 
 
@@ -1051,9 +1052,10 @@ paginas.append({
 # ---------------------------------------------------------------- Legal
 paginas.append({
     "ruta": "/legal/",
+    "fecha": FECHA_LEGAL,
     "titulo": "Términos de uso y política de privacidad | antesismo",
     "descripcion": "Términos de uso de antesismo y política de privacidad conforme a la Ley 19.628 y la Ley 21.719 de protección de datos personales de Chile.",
-    "ld": ld_articulo("Términos de uso y política de privacidad", "Términos de uso y política de privacidad de antesismo.", "/legal/"),
+    "ld": ld_articulo("Términos de uso y política de privacidad", "Términos de uso y política de privacidad de antesismo.", "/legal/", FECHA_LEGAL),
     "datos": False,
     "cuerpo": L.legal(CORREO),
 })
